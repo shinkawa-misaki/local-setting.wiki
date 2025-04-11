@@ -177,7 +177,7 @@ git clone git@github.com:dejima/umechan.git
 - その他プロジェクト固有の設定ファイルやシェルがあれば、src/resource/modules/プロジェクト名配下に設置
   - プロジェクト名はキャメルケースとする
 
-<h4>6. 必要な場合のみ、tSSH関連の設定shellを実装する</h4>
+<h4>6. 必要な場合のみ、SSH関連の設定shellを実装する</h4>
 - src/app/helpers/ssh配下にプロジェクト名.shを作成
   - プロジェクト名、関数名はキャメルケースとする
     - apolloをベースとするが初期設定機能はdejimaを参考にする
