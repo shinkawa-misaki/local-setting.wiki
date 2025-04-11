@@ -6,7 +6,6 @@ Welcome to the local-setting wiki!
 プロジェクト毎の開発環境の設定と自動化の手順
 
 現時点では下記環境を想定して実装が行われています。<br/>
-下記以外での環境の自動化を希望する場合はissuの作成とSlackの[#umechan](https://beenos.slack.com/archives/C055W51K9GQ)チャンネル宛にご連絡ください。
 * 言語: php, mysql
 * 環境: Docker
 
