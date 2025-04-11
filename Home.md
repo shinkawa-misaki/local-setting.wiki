@@ -2,7 +2,7 @@ Welcome to the local-setting wiki!
 
 このプロジェクトは開発環境の設定・構築を自動化することを目的としています。
 
-### How to Bulid umechan 
+### How to Bulid local-setting 
 プロジェクト毎の開発環境の設定と自動化の手順
 
 現時点では下記環境を想定して実装が行われています。<br/>
