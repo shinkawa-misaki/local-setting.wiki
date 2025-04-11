@@ -101,7 +101,7 @@ git clone git@github.com:dejima/umechan.git
    ```json
    {
       "git": { // gitに関する情報
-        "remote_domain": "dejima/apollo-shopping.git",
+        "remote_domain": "template.git",
         "remote_branch": "dev",
         "skip": { // gitでskipしたいフォルダやファイルに関する情報
           "dir": "",
@@ -113,7 +113,7 @@ git clone git@github.com:dejima/umechan.git
       },
       "docker": {
         // Docker関連設定: コンテナのドメイン名やディレクトリ構成、シェルの種類などを指定
-        "domain": "apollo_shopping", // Dockerコンテナ内で使うプロジェクト名や区別用ドメイン
+        "domain": "template", // Dockerコンテナ内で使うプロジェクト名や区別用ドメイン
         "dir": {
           "default": "docker", // Dockerファイルのある場所
           "yml": "docker",     // docker-compose.ymlファイルのある場所
@@ -125,17 +125,16 @@ git clone git@github.com:dejima/umechan.git
         },
         "shell_type": "/bin/sh", // Dockerコンテナで実行するシェルの種類
         "env": { // Dockerコンテナ実行時に利用する環境変数
-          "APOLLO_SHOPPING_HTTP_PORT": 8100, // Webサーバとして利用するポート
-          "APOLLO_SHOPPING_DB_PORT": 3506, // MySQLコンテナなどDBを動かす際のポート
-          "APOLLO_SHOPPING_DB_APOLLO_PORT": 3606 // 別のApollo用データベースポートや連携時に利用するポート
+          "TEMPLATE_HTTP_PORT": 8000, // Webサーバとして利用するポート
+          "TEMPLATE_DB_PORT": 3406, // MySQLコンテナなどDBを動かす際のポート
         },
         "config": {
-          "app_port": "APOLLO_SHOPPING_HTTP_PORT",
-          "db_port": "APOLLO_SHOPPING_DB_PORT"
+          "app_port": "TEMPLATE_HTTP_PORT",
+          "db_port": "TEMPLATE_DB_PORT"
         },
         "local": [ // appコンテナの疎通チェックに関する情報
           {
-            "end_point": "http://localhost:8100",
+            "end_point": "http://localhost:8000",
             "response_code": 404
           }
         ]
@@ -145,51 +144,16 @@ git clone git@github.com:dejima/umechan.git
         "default": {
           "root": {
             "user": "root",
-            "password": "apollo"
+            "password": "root"
           },
           "admin": {
-            "user": "apollo",
-            "password": "apollo"
+            "user": "admin",
+            "password": "admin"
           },
           "host": "db",
-          "using": "buyee",
+          "using": "template",
           "charset": "utf8mb4",
           "collation": "utf8mb4_unicode_ci"
-        },
-        "inspector": {
-          "admin": {
-            "user": "buyee_deploy",
-            "password": ""
-          },
-          "host": "host.docker.internal:37060",
-          "using": "buyee"
-        },
-        "port_forward": { // リモート(本番やステージング、AWS)とローカルをつなぐためのSSHポートフォワード設定
-          "stg": {
-            "local_port": 33060,
-            "profile": "buyee-stg",
-            "server": "ec2-user@18.182.48.147",
-            "secret_id": "apollo-shopping-stg",
-            "ssh_key_path": "stg/apollo-stg-bastion.pem"
-          },
-          "prd": {
-            "local_port": 34060,
-            "profile": "buyee-prd",
-            "server": "ec2-user@13.230.58.40",
-            "secret_id": "apollo-shopping-prd",
-            "ssh_key_path": "prd/apollo-prd-bastion.pem"
-          },
-          "aws": {
-            "keys": {
-              "user": "DB_USERNAME_APOLLO",
-              "password": "DB_PASSWORD_APOLLO",
-              "remote": {
-                "host": "DB_HOST_APOLLO",
-                "port": "DB_PORT_APOLLO"
-              },
-              "using": "DB_DATABASE_APOLLO"
-            }
-          }
         }
       }
     }
