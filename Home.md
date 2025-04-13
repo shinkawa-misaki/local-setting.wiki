@@ -86,7 +86,7 @@ cd ~
 mkdir ~/workspace && cd ~/workspace
 
 # githubのdejima/umechanからクローン
-git clone git@github.com:dejima/umechan.git
+git clone git@github.com:shinkawa-misaki/local-setting
 ```
 
 
